@@ -1,6 +1,8 @@
 <div align="center">
 
-<h1>3dcad</h1>
+<img src="website/assets/logo.png" alt="3DCAD Logo" width="84" />
+
+<h1>3DCAD</h1>
 
 <p><strong>A local-first parametric 3D CAD desktop suite pairing exact OpenCASCADE B-Rep modeling with a high-speed NumPy ParaMesh pipeline and hardware-accelerated OpenGL shaders.</strong></p>
 
@@ -76,7 +78,7 @@ Download the latest Windows build directly from **[GitHub Releases (`v1.0.0`)](h
 2. Double-click **`3D CAD Setup.exe`**.
    * If Windows SmartScreen warns about an unsigned local executable, select **More info &rarr; Run anyway**.
 3. Follow the installer prompts to create Start Menu and Desktop shortcuts.
-4. Launch **3dcad** from the Start Menu or Desktop icon.
+4. Launch **3DCAD** from the Start Menu or Desktop icon.
 
 ### Option 2 — Clone & Run from Source (Python 3.12 + `uv`)
 
@@ -153,7 +155,7 @@ uv run python -c "from cad_app.accuracy import compute_parity_report; print(comp
 
 ## Workspaces & Capabilities
 
-3dcad organizes modeling operations across **9 Ribbon Tabs**:
+3DCAD organizes modeling operations across **9 Ribbon Tabs**:
 
 <details>
 <summary><strong>Expand Full Feature & Workspace Reference</strong> (Solid, Surface, Mesh, Sheet Metal, Plastic, Inspect)</summary>
@@ -188,7 +190,7 @@ uv run python -c "from cad_app.accuracy import compute_parity_report; print(comp
 
 * **App doesn't open from `3D CAD.exe`:** Make sure the full repository folder is intact and run `uv run cad-studio` from PowerShell inside `3dcad` to inspect any console error.
 * **Wrong Python version selected:** `pyproject.toml` requires Python `>=3.12,<3.13`. Run `uv python install 3.12` and then `uv sync`.
-* **Integrated vs. dedicated GPU:** 3dcad works on modern integrated graphics with OpenGL 3.3+. For smoother frame rates on heavy STL/STEP assemblies, a dedicated GPU is recommended — on dual-GPU laptops, set `3D CAD.exe` (or Python) to **High performance** in **Windows Settings &rarr; System &rarr; Display &rarr; Graphics**.
+* **Integrated vs. dedicated GPU:** 3DCAD works on modern integrated graphics with OpenGL 3.3+. For smoother frame rates on heavy STL/STEP assemblies, a dedicated GPU is recommended — on dual-GPU laptops, set `3D CAD.exe` (or Python) to **High performance** in **Windows Settings &rarr; System &rarr; Display &rarr; Graphics**.
 * **Black or blank viewport over Remote Desktop / headless session:** Update your graphics driver or test locally on the physical display; headless software OpenGL runs at `0× MSAA` fallback.
 
 ---
