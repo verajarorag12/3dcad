@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cad_app"]
+
+[project]
+name = "fusion-cad-studio"
+version = "0.1.0"
+description = "Fusion-style parametric 3D CAD desktop studio built with PySide6, OpenGL, and build123d (OpenCASCADE)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "build123d>=0.8.0",
+  "PySide6>=6.7.0",
+  "PyOpenGL>=3.1.7",
+  "numpy>=1.26.0",
+  "lib3mf>=2.4.0",
+  "ezdxf>=1.3.0",
+  "svgelements>=1.9.0",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[project.scripts]
+cad-studio = "cad_app.main:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

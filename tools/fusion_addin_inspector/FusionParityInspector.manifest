@@ -1,0 +1,12 @@
+{
+  "autodeskProduct": "Fusion",
+  "type": "addin",
+  "id": "b1f2d980-4e43-4d2c-98a4-3dcad0000001",
+  "author": "3D CAD Studio Clean-Room Verifier",
+  "description": {
+    "": "Read-only command, workspace, and translator catalog dumper for Fusion parity verification."
+  },
+  "version": "1.0.0",
+  "runOnStartup": false,
+  "supportedOS": "windows|mac"
+}
