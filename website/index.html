@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3D CAD Studio — Autonomous Crimson Engineering</title>
+  <title>3dcad — Autonomous Crimson 3D CAD</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Magnetic Minimal GPU-Composited Cursor + Ambient Aura -->
+  <!-- Magnetic Minimal GPU-Composited Guided Cursor + Ambient Aura -->
   <div class="c-aura" id="cAura" aria-hidden="true"></div>
   <div class="c-ring" id="cRing" aria-hidden="true"></div>
   <div class="c-dot" id="cDot" aria-hidden="true"></div>
+  <div class="c-hint" id="cHint" aria-hidden="true"></div>
 
   <!-- Top Progress Line -->
   <div class="scroll-line" aria-hidden="true">
@@ -20,23 +21,23 @@
   <!-- Floating Glass Navbar -->
   <header class="nav-wrap">
     <nav class="nav-pill" aria-label="Primary">
-      <a class="nav-brand magnetic" href="#top">
+      <a class="nav-brand magnetic" href="#top" data-hint="Back to top">
         <span class="brand-mark">3D</span>
-        <span>3D CAD Studio</span>
+        <span>3dcad</span>
       </a>
       <div class="nav-links">
-        <a class="magnetic" href="#cinema">3D Scroll</a>
-        <a class="magnetic" href="#shaders">Gallery</a>
-        <a class="magnetic" href="#lab">K-Factor Lab</a>
-        <a class="magnetic" href="#parity">Parity</a>
+        <a class="magnetic" href="#cinema" data-hint="Jump to 3D scroll">3D Scroll</a>
+        <a class="magnetic" href="#shaders" data-hint="Horizontal gallery">Gallery</a>
+        <a class="magnetic" href="#lab" data-hint="Try bend solver">K-Factor Lab</a>
+        <a class="magnetic" href="#parity" data-hint="See benchmark">Parity</a>
       </div>
-      <a class="nav-cta magnetic" href="#download">Download</a>
+      <a class="nav-cta magnetic" href="#download" data-hint="Get v1.0.0">Download</a>
     </nav>
   </header>
 
   <main id="top">
     <!-- PAGE 1: HERO -->
-    <section class="hero">
+    <section class="hero" data-hint="Scroll down to explore ↓">
       <div class="hero-orb" aria-hidden="true"></div>
       <div class="hero-inner" id="heroInner">
         <div class="eyebrow"><span class="dot"></span>Autonomous Local-First 3D CAD</div>
@@ -45,13 +46,13 @@
           Dual OpenCASCADE B-Rep and NumPy ParaMesh modeling. Drop <strong>.STL</strong>, <strong>.OBJ</strong>, <strong>.3MF</strong>, <strong>.STEP</strong>, <strong>.IGES</strong>, <strong>.DXF</strong>, or <strong>.SVG</strong> files into a GPU-accelerated 8× MSAA desktop studio.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-red magnetic" href="#download">Download for Windows</a>
-          <a class="btn btn-glass magnetic" href="#cinema">Explore 3D Scroll &darr;</a>
+          <a class="btn btn-red magnetic" href="#download" data-hint="Download 3dcad v1.0.0">Download for Windows</a>
+          <a class="btn btn-glass magnetic" href="#cinema" data-hint="Start 3D explode demo">Explore 3D Scroll &darr;</a>
         </div>
       </div>
 
-      <div class="hero-showcase" id="heroShowcase">
-        <img src="assets/v8_dark_hub.png" alt="3D CAD Studio Dark Mode Ribbon and Parametric Hub" />
+      <div class="hero-showcase" id="heroShowcase" data-hint="Actual 3dcad Dark Mode UI">
+        <img src="assets/v8_dark_hub.png" alt="3dcad Dark Mode Ribbon and Parametric Hub" />
       </div>
     </section>
 
@@ -97,24 +98,24 @@
           </div>
         </div>
 
-        <div class="cinema-card">
+        <div class="cinema-card" data-hint="Scroll ↓ to explode · Move pointer to tilt">
           <div class="canvas-top">
             <span id="asmModeTag">SOLID SHADE</span>
             <span id="asmHud">EXPLODE 0% · YAW 0°</span>
           </div>
           <canvas id="assemblyCanvas"></canvas>
           <div class="mode-pills">
-            <button class="mode-btn magnetic active" data-mode="solid" type="button">Solid</button>
-            <button class="mode-btn magnetic" data-mode="wire" type="button">Wireframe</button>
-            <button class="mode-btn magnetic" data-mode="zebra" type="button">Zebra</button>
-            <button class="mode-btn magnetic" data-mode="section" type="button">Section Cut</button>
+            <button class="mode-btn magnetic active" data-mode="solid" data-hint="Shaded solid view" type="button">Solid</button>
+            <button class="mode-btn magnetic" data-mode="wire" data-hint="Wireframe edges" type="button">Wireframe</button>
+            <button class="mode-btn magnetic" data-mode="zebra" data-hint="Surface reflection bands" type="button">Zebra</button>
+            <button class="mode-btn magnetic" data-mode="section" data-hint="Animated section slice" type="button">Section Cut</button>
           </div>
         </div>
       </div>
     </section>
 
     <!-- PAGE 3: HORIZONTAL SCROLL-SCRUBBED DESKTOP CAPTURE FILMSTRIP -->
-    <section class="strip-track" id="shaders">
+    <section class="strip-track" id="shaders" data-hint="Keep scrolling ↓ to glide sideways →">
       <div class="strip-sticky">
         <div class="strip-head">
           <div>
@@ -173,39 +174,39 @@
         <div class="glass-card">
           <div class="sl-group">
             <div class="sl-head"><span>Base Flange L1</span><strong id="valLen">80 mm</strong></div>
-            <input id="slLen" type="range" min="30" max="150" step="1" value="80" />
+            <input id="slLen" type="range" min="30" max="150" step="1" value="80" data-hint="Drag to resize L1" />
           </div>
           <div class="sl-group">
             <div class="sl-head"><span>Bent Leg L2</span><strong id="valLeg">52 mm</strong></div>
-            <input id="slLeg" type="range" min="20" max="120" step="1" value="52" />
+            <input id="slLeg" type="range" min="20" max="120" step="1" value="52" data-hint="Drag to resize L2" />
           </div>
           <div class="sl-group">
             <div class="sl-head"><span>Sheet Thickness (t)</span><strong id="valThk">2.0 mm</strong></div>
-            <input id="slThk" type="range" min="0.8" max="6.0" step="0.2" value="2.0" />
+            <input id="slThk" type="range" min="0.8" max="6.0" step="0.2" value="2.0" data-hint="Drag to change thickness" />
           </div>
           <div class="sl-group">
             <div class="sl-head"><span>Inner Bend Radius (R)</span><strong id="valRad">2.0 mm</strong></div>
-            <input id="slRad" type="range" min="0.5" max="8.0" step="0.5" value="2.0" />
+            <input id="slRad" type="range" min="0.5" max="8.0" step="0.5" value="2.0" data-hint="Drag to change radius" />
           </div>
           <div class="sl-group">
             <div class="sl-head"><span>K-Factor Neutral Axis</span><strong id="valK">0.44</strong></div>
-            <input id="slK" type="range" min="0.25" max="0.50" step="0.01" value="0.44" />
+            <input id="slK" type="range" min="0.25" max="0.50" step="0.01" value="0.44" data-hint="Drag to adjust K-Factor" />
           </div>
 
           <div class="pill-label">Bend Angle</div>
           <div class="pill-row">
-            <button class="opt-btn ang-btn magnetic" data-angle="45" type="button">45°</button>
-            <button class="opt-btn ang-btn magnetic active" data-angle="90" type="button">90°</button>
-            <button class="opt-btn ang-btn magnetic" data-angle="120" type="button">120°</button>
-            <button class="opt-btn ang-btn magnetic" data-angle="135" type="button">135°</button>
+            <button class="opt-btn ang-btn magnetic" data-angle="45" data-hint="Set bend to 45°" type="button">45°</button>
+            <button class="opt-btn ang-btn magnetic active" data-angle="90" data-hint="Set bend to 90°" type="button">90°</button>
+            <button class="opt-btn ang-btn magnetic" data-angle="120" data-hint="Set bend to 120°" type="button">120°</button>
+            <button class="opt-btn ang-btn magnetic" data-angle="135" data-hint="Set bend to 135°" type="button">135°</button>
           </div>
 
           <div class="pill-label">Material Alloy</div>
           <div class="pill-row">
-            <button class="opt-btn mat-btn magnetic active" data-density="2.70" type="button">Aluminum 6061</button>
-            <button class="opt-btn mat-btn magnetic" data-density="7.85" type="button">Carbon Steel</button>
-            <button class="opt-btn mat-btn magnetic" data-density="8.50" type="button">Brass C360</button>
-            <button class="opt-btn mat-btn magnetic" data-density="1.05" type="button">ABS Polymer</button>
+            <button class="opt-btn mat-btn magnetic active" data-density="2.70" data-hint="Switch to Aluminum" type="button">Aluminum 6061</button>
+            <button class="opt-btn mat-btn magnetic" data-density="7.85" data-hint="Switch to Steel" type="button">Carbon Steel</button>
+            <button class="opt-btn mat-btn magnetic" data-density="8.50" data-hint="Switch to Brass" type="button">Brass C360</button>
+            <button class="opt-btn mat-btn magnetic" data-density="1.05" data-hint="Switch to ABS" type="button">ABS Polymer</button>
           </div>
         </div>
 
@@ -253,19 +254,19 @@
         <p class="section-kicker">Download &amp; Setup</p>
         <h2>Ready to Run Locally on Windows 11.</h2>
         <ol class="cta-steps">
-          <li>Download <strong><code>3D CAD Setup.exe</code></strong> from <a style="color:#ff8b97" href="https://github.com/verajarorag12/3d-cad-studio/releases/tag/v0.1.0">GitHub Releases</a>, or clone the repo.</li>
+          <li>Download <strong><code>3D CAD Setup.exe</code></strong> from <a style="color:#ff8b97" href="https://github.com/verajarorag12/3dcad/releases/tag/v1.0.0" data-hint="Open v1.0.0 Release">GitHub Releases (v1.0.0)</a>, or clone the repo.</li>
           <li>Run <strong><code>3D CAD Setup.exe</code></strong> to install shortcuts, or launch <strong><code>3D CAD.exe</code></strong> directly.</li>
           <li>For Python 3.12 source setup, install <code>uv</code> and run <code>uv sync</code> &rarr; <code>uv run cad-studio</code>.</li>
         </ol>
         <div style="display:flex; gap:12px; flex-wrap:wrap;">
-          <a class="btn btn-red magnetic" href="https://github.com/verajarorag12/3d-cad-studio">View on GitHub</a>
-          <a class="btn btn-glass magnetic" href="https://github.com/verajarorag12/3d-cad-studio/releases/tag/v0.1.0">Download v0.1.0</a>
+          <a class="btn btn-red magnetic" href="https://github.com/verajarorag12/3dcad" data-hint="Open GitHub repo">View on GitHub</a>
+          <a class="btn btn-glass magnetic" href="https://github.com/verajarorag12/3dcad/releases/tag/v1.0.0" data-hint="Download EXE installer">Download v1.0.0</a>
         </div>
       </div>
       <div class="code-stack">
         <pre># Clone public repository from GitHub
-git clone https://github.com/verajarorag12/3d-cad-studio.git
-cd 3d-cad-studio</pre>
+git clone https://github.com/verajarorag12/3dcad.git
+cd 3dcad</pre>
         <pre># Install dependencies &amp; launch (Python 3.12 + uv)
 uv sync
 uv run cad-studio</pre>
@@ -276,7 +277,7 @@ uv run pytest</pre>
   </main>
 
   <footer class="footer">
-    <span>3D CAD Studio</span>
+    <span>3dcad</span>
     <span>OpenCASCADE · ParaMesh · PySide6 · Desktop OpenGL 4.6</span>
   </footer>
 

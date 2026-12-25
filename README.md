@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1>3D CAD Studio</h1>
+<h1>3dcad</h1>
 
 <p><strong>A local-first parametric 3D CAD desktop suite pairing exact OpenCASCADE B-Rep modeling with a high-speed NumPy ParaMesh pipeline and hardware-accelerated OpenGL shaders.</strong></p>
 
@@ -14,7 +14,7 @@
 </p>
 
 <p>
-  <a href="https://verajarorag12.github.io/3d-cad-studio/"><strong>Live Website</strong></a> &bull;
+  <a href="https://verajarorag12.github.io/3dcad/"><strong>Live Website</strong></a> &bull;
   <a href="#download">Download</a> &bull;
   <a href="#installation--setup">Setup</a> &bull;
   <a href="#first-run-guide">First Run</a> &bull;
@@ -24,7 +24,7 @@
   <a href="#troubleshooting">Troubleshooting</a>
 </p>
 
-<img src="website/assets/v8_dark_hub.png" alt="3D CAD Studio Dark Mode Ribbon and Parametric Hub" width="880" />
+<img src="website/assets/v8_dark_hub.png" alt="3dcad Dark Mode Ribbon and Parametric Hub" width="880" />
 
 </div>
 
@@ -55,14 +55,14 @@
 
 ## Download
 
-Download the latest Windows build directly from **[GitHub Releases (`v0.1.0`)](https://github.com/verajarorag12/3d-cad-studio/releases/tag/v0.1.0)** or clone the repository:
+Download the latest Windows build directly from **[GitHub Releases (`v1.0.0`)](https://github.com/verajarorag12/3dcad/releases/tag/v1.0.0)** or clone the repository:
 
 | Package | Link / Source | Best For |
 | :--- | :--- | :--- |
-| **Windows Installer** | [`3D CAD Setup.exe`](https://github.com/verajarorag12/3d-cad-studio/releases/download/v0.1.0/3D.CAD.Setup.exe) | Full install with Start Menu, Desktop shortcut, and Uninstall entry |
-| **Direct Launcher** | [`3D CAD.exe`](https://github.com/verajarorag12/3d-cad-studio/releases/download/v0.1.0/3D.CAD.exe) | Launching directly inside a cloned/extracted repo |
+| **Windows Installer** | [`3D CAD Setup.exe`](https://github.com/verajarorag12/3dcad/releases/download/v1.0.0/3D.CAD.Setup.exe) | Full install with Start Menu, Desktop shortcut, and Uninstall entry |
+| **Direct Launcher** | [`3D CAD.exe`](https://github.com/verajarorag12/3dcad/releases/download/v1.0.0/3D.CAD.exe) | Launching directly inside a cloned/extracted repo |
 | **Batch Launcher** | `Launch 3D CAD.bat` | One-click Windows fallback launcher |
-| **Git Clone** | `https://github.com/verajarorag12/3d-cad-studio.git` | Developers running, testing, or rebuilding with `uv` |
+| **Git Clone** | `https://github.com/verajarorag12/3dcad.git` | Developers running, testing, or rebuilding with `uv` |
 
 > **Note:** If you downloaded the repository as a `.zip` archive from GitHub (**Code &rarr; Download ZIP**), extract it completely before running the installer or launcher.
 
@@ -72,11 +72,11 @@ Download the latest Windows build directly from **[GitHub Releases (`v0.1.0`)](h
 
 ### Option 1 — Install with `3D CAD Setup.exe` (Recommended for Most Users)
 
-1. Download **`3D CAD Setup.exe`** from the **[v0.1.0 Release page](https://github.com/verajarorag12/3d-cad-studio/releases/tag/v0.1.0)**.
+1. Download **`3D CAD Setup.exe`** from the **[v1.0.0 Release page](https://github.com/verajarorag12/3dcad/releases/tag/v1.0.0)**.
 2. Double-click **`3D CAD Setup.exe`**.
    * If Windows SmartScreen warns about an unsigned local executable, select **More info &rarr; Run anyway**.
 3. Follow the installer prompts to create Start Menu and Desktop shortcuts.
-4. Launch **3D CAD Studio** from the Start Menu or Desktop icon.
+4. Launch **3dcad** from the Start Menu or Desktop icon.
 
 ### Option 2 — Clone & Run from Source (Python 3.12 + `uv`)
 
@@ -89,8 +89,8 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 2. **Clone this repository, install dependencies & launch the app**:
 
 ```powershell
-git clone https://github.com/verajarorag12/3d-cad-studio.git
-cd 3d-cad-studio
+git clone https://github.com/verajarorag12/3dcad.git
+cd 3dcad
 uv sync
 uv run cad-studio
 ```
@@ -103,7 +103,7 @@ uv run pytest
 
 ### Option 3 — Live Showcase Website (GitHub Pages)
 
-Visit the live scrolling showcase directly at **[https://verajarorag12.github.io/3d-cad-studio/](https://verajarorag12.github.io/3d-cad-studio/)** — or open it locally:
+Visit the live scrolling showcase directly at **[https://verajarorag12.github.io/3dcad/](https://verajarorag12.github.io/3dcad/)** — or open it locally:
 
 ```powershell
 start website\index.html
@@ -153,7 +153,7 @@ uv run python -c "from cad_app.accuracy import compute_parity_report; print(comp
 
 ## Workspaces & Capabilities
 
-3D CAD Studio organizes modeling operations across **9 Ribbon Tabs**:
+3dcad organizes modeling operations across **9 Ribbon Tabs**:
 
 <details>
 <summary><strong>Expand Full Feature & Workspace Reference</strong> (Solid, Surface, Mesh, Sheet Metal, Plastic, Inspect)</summary>
@@ -186,9 +186,9 @@ uv run python -c "from cad_app.accuracy import compute_parity_report; print(comp
 
 ## Troubleshooting
 
-* **App doesn't open from `3D CAD.exe`:** Make sure the full repository folder is intact and run `uv run cad-studio` from PowerShell inside `3d-cad-studio` to inspect any console error.
+* **App doesn't open from `3D CAD.exe`:** Make sure the full repository folder is intact and run `uv run cad-studio` from PowerShell inside `3dcad` to inspect any console error.
 * **Wrong Python version selected:** `pyproject.toml` requires Python `>=3.12,<3.13`. Run `uv python install 3.12` and then `uv sync`.
-* **Integrated vs. dedicated GPU:** 3D CAD Studio works on modern integrated graphics with OpenGL 3.3+. For smoother frame rates on heavy STL/STEP assemblies, a dedicated GPU is recommended — on dual-GPU laptops, set `3D CAD.exe` (or Python) to **High performance** in **Windows Settings &rarr; System &rarr; Display &rarr; Graphics**.
+* **Integrated vs. dedicated GPU:** 3dcad works on modern integrated graphics with OpenGL 3.3+. For smoother frame rates on heavy STL/STEP assemblies, a dedicated GPU is recommended — on dual-GPU laptops, set `3D CAD.exe` (or Python) to **High performance** in **Windows Settings &rarr; System &rarr; Display &rarr; Graphics**.
 * **Black or blank viewport over Remote Desktop / headless session:** Update your graphics driver or test locally on the physical display; headless software OpenGL runs at `0× MSAA` fallback.
 
 ---

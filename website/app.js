@@ -1,8 +1,9 @@
 (() => {
-  // --- 1. Magnetic GPU-Composited Cursor + Soft Trailing Crimson Aura ---
+  // --- 1. Magnetic GPU-Composited Guided Cursor + Soft Trailing Crimson Aura ---
   const dot = document.getElementById("cDot");
   const ring = document.getElementById("cRing");
   const aura = document.getElementById("cAura");
+  const hint = document.getElementById("cHint");
   const fine = window.matchMedia && window.matchMedia("(pointer: fine)").matches;
 
   let mx = window.innerWidth * 0.5;
@@ -10,6 +11,17 @@
   let rx = mx, ry = my;
   let ax = mx, ay = my;
   let seen = false;
+
+  function updateHintAt(target) {
+    if (!hint) return;
+    const hinted = target && target.closest && target.closest("[data-hint]");
+    if (hinted && hinted.dataset.hint) {
+      hint.textContent = hinted.dataset.hint;
+      hint.classList.add("is-visible");
+    } else {
+      hint.classList.remove("is-visible");
+    }
+  }
 
   if (fine && dot && ring && aura) {
     document.documentElement.classList.add("has-custom-cursor");
@@ -25,10 +37,12 @@
           seen = true;
         }
         dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+        if (hint) hint.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
 
         const hit = e.target && e.target.closest && e.target.closest("a, button, input[type='range'], canvas, .film-card");
         ring.classList.toggle("is-hover", Boolean(hit));
         dot.classList.toggle("is-hover", Boolean(hit));
+        updateHintAt(e.target);
       },
       { passive: true }
     );
@@ -46,6 +60,7 @@
 
     document.addEventListener("mouseleave", () => {
       dot.style.opacity = ring.style.opacity = aura.style.opacity = "0";
+      if (hint) hint.classList.remove("is-visible");
     });
     document.addEventListener("mouseenter", () => {
       dot.style.opacity = ring.style.opacity = aura.style.opacity = "1";
@@ -137,6 +152,11 @@
       const maxShift = Math.max(0, filmstrip.scrollWidth - window.innerWidth + 64);
       filmstrip.style.transform = `translate3d(${(-sp * maxShift).toFixed(1)}px, 0, 0)`;
       if (stripFill) stripFill.style.width = `${(sp * 100).toFixed(1)}%`;
+    }
+
+    // Refresh cursor hint smoothly during scrolling
+    if (fine && seen) {
+      updateHintAt(document.elementFromPoint(mx, my));
     }
 
     // Active nav highlight
