@@ -14,6 +14,7 @@
 </p>
 
 <p>
+  <a href="https://verajarorag12.github.io/3d-cad-studio/"><strong>Live Website</strong></a> &bull;
   <a href="#download">Download</a> &bull;
   <a href="#installation--setup">Setup</a> &bull;
   <a href="#first-run-guide">First Run</a> &bull;
@@ -45,7 +46,7 @@
 | Component | Minimum | Recommended |
 | :--- | :--- | :--- |
 | **OS** | Windows 10/11 (64-bit) | Windows 11 (64-bit) |
-| **GPU** | OpenGL 3.3+ compatible adapter | Dedicated GPU (verified on **NVIDIA GeForce RTX 5050**) |
+| **GPU** | Integrated graphics (OpenGL 3.3+) | Dedicated GPU recommended for large assemblies & 8× MSAA |
 | **RAM** | 8 GB | 16 GB+ for dense STL/STEP assemblies |
 | **Disk Space** | ~500 MB (installer / runtime) | 2 GB+ including Python `uv` environment |
 | **Source Runtime** *(optional)* | Python `3.12` (`>=3.12,<3.13`) + [`uv`](https://docs.astral.sh/uv/) | Latest `uv` toolchain |
@@ -100,7 +101,9 @@ uv run cad-studio
 uv run pytest
 ```
 
-### Option 3 — Open the Interactive Showcase Website
+### Option 3 — Live Showcase Website (GitHub Pages)
+
+Visit the live scrolling showcase directly at **[https://verajarorag12.github.io/3d-cad-studio/](https://verajarorag12.github.io/3d-cad-studio/)** — or open it locally:
 
 ```powershell
 start website\index.html
@@ -137,7 +140,7 @@ uv run python -c "from cad_app.accuracy import compute_parity_report; print(comp
 
 | Extension | Direction | Backing Engine | Key Behavior |
 | :--- | :--- | :--- | :--- |
-| **`.stl`** (Binary & ASCII) | Import & Export | ParaMesh / NumPy | Sub-80 ms load on GPU-bound NVIDIA OpenGL (`3,796` tris in `74 ms`) |
+| **`.stl`** (Binary & ASCII) | Import & Export | ParaMesh / NumPy | Sub-80 ms load with persistent GPU VBO/EBO buffers (`3,796` tris in `74 ms`) |
 | **`.obj`** | Import & Export | ParaMesh Mesh | Triangle mesh ingestion with vertex welding & crease normals |
 | **`.3mf`** | Import & Export | `lib3mf` | Multi-mesh manufacturing container import/export |
 | **`.step` / `.stp`** | Import & Export | OpenCASCADE B-Rep | Lossless AP214/AP203 solid & assembly interchange |
@@ -185,14 +188,14 @@ uv run python -c "from cad_app.accuracy import compute_parity_report; print(comp
 
 * **App doesn't open from `3D CAD.exe`:** Make sure the full repository folder is intact and run `uv run cad-studio` from PowerShell inside `3d-cad-studio` to inspect any console error.
 * **Wrong Python version selected:** `pyproject.toml` requires Python `>=3.12,<3.13`. Run `uv python install 3.12` and then `uv sync`.
-* **Low frame rate on laptop dual-GPU systems:** In **Windows Settings &rarr; System &rarr; Display &rarr; Graphics**, set `3D CAD.exe` (or Python) to **High performance** so Desktop OpenGL binds to your dedicated GPU.
+* **Integrated vs. dedicated GPU:** 3D CAD Studio works on modern integrated graphics with OpenGL 3.3+. For smoother frame rates on heavy STL/STEP assemblies, a dedicated GPU is recommended — on dual-GPU laptops, set `3D CAD.exe` (or Python) to **High performance** in **Windows Settings &rarr; System &rarr; Display &rarr; Graphics**.
 * **Black or blank viewport over Remote Desktop / headless session:** Update your graphics driver or test locally on the physical display; headless software OpenGL runs at `0× MSAA` fallback.
 
 ---
 
 ## Benchmarks & Verification
 
-Verified after migrating to persistent GPU VBO/EBO buffers on Windows 11 with **NVIDIA GeForce RTX 5050** Desktop OpenGL (`8× MSAA`):
+Verified after migrating to persistent GPU VBO/EBO buffers on Windows 11 with Desktop OpenGL (`8× MSAA`, dedicated GPU recommended for peak performance):
 
 | Benchmark / Suite | Before Optimization | Verified Result | Notes |
 | :--- | :--- | :--- | :--- |
